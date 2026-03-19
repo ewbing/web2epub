@@ -1,0 +1,2 @@
+[console_scripts]
+web2epub = web2epub.cli:app

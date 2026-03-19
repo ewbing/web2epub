@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+src/web2epub/__init__.py
+src/web2epub/build_epub.py
+src/web2epub/cli.py
+src/web2epub/config.py
+src/web2epub/fetch.py
+src/web2epub/models.py
+src/web2epub/parse.py
+src/web2epub/pipeline.py
+src/web2epub/toc.py
+src/web2epub.egg-info/PKG-INFO
+src/web2epub.egg-info/SOURCES.txt
+src/web2epub.egg-info/dependency_links.txt
+src/web2epub.egg-info/entry_points.txt
+src/web2epub.egg-info/requires.txt
+src/web2epub.egg-info/top_level.txt
