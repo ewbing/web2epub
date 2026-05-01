@@ -41,10 +41,25 @@ class RateLimitedFetcher:
             if cached is not None:
                 return cached
 
-        self._respect_rate_limit()
-        response = self._client.get(url)
-        response.raise_for_status()
-        body = response.text
+        attempts = 2
+        last_error: Exception | None = None
+        for attempt in range(1, attempts + 1):
+            self._respect_rate_limit()
+            try:
+                response = self._client.get(url)
+                response.raise_for_status()
+                body = response.text
+                break
+            except (httpx.ConnectError, httpx.ReadTimeout) as exc:
+                last_error = exc
+                if attempt == attempts:
+                    raise
+                # Add a small extra pause before the one retry so archive fetches
+                # are less bursty against transiently unhappy endpoints.
+                time.sleep(1.0)
+        else:
+            assert last_error is not None
+            raise last_error
 
         if self.cache_dir:
             self._write_cache(url, body)

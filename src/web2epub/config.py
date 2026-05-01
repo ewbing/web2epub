@@ -20,6 +20,7 @@ class SiteConfig:
     grayscale_safe: bool = True
     trim_authors_note: bool = False
     rate_limit_seconds: float = 1.0  # minimum delay between live requests to this site
+    timeout_seconds: float = 30.0
 
     @classmethod
     def from_toml(cls, path: Path) -> "SiteConfig":
@@ -33,6 +34,7 @@ class SiteConfig:
             grayscale_safe=site.get("grayscale_safe", True),
             trim_authors_note=site.get("trim_authors_note", False),
             rate_limit_seconds=float(site.get("rate_limit_seconds", 1.0)),
+            timeout_seconds=float(site.get("timeout_seconds", 30.0)),
         )
 
 

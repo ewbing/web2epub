@@ -1,0 +1,10 @@
+[site]
+toc_url             = "https://web.archive.org/web/20260307154734/https://wanderinginn.com/table-of-contents/"
+author              = "pirateaba"
+title_prefix        = "The Wandering Inn"
+rate_limit_seconds  = 6.0
+timeout_seconds     = 120.0
+
+# Optional — uncomment to override defaults
+# grayscale_safe    = true
+# trim_authors_note = false

@@ -14,15 +14,16 @@ _DEFAULT_CACHE_DIR = Path("cache")
 def _run_settings(
     site: SiteConfig,
     rate_limit: float | None,
-    timeout: float,
+    timeout: float | None,
     outdir: Path,
     cache_dir: Path,
 ) -> RunSettings:
     # --rate-limit overrides the site config; site config overrides the global default.
     effective_rate_limit = rate_limit if rate_limit is not None else site.rate_limit_seconds
+    effective_timeout = timeout if timeout is not None else site.timeout_seconds
     return RunSettings(
         rate_limit_seconds=effective_rate_limit,
-        timeout_seconds=timeout,
+        timeout_seconds=effective_timeout,
         output_dir=outdir,
         cache_dir=cache_dir,
     )
@@ -41,7 +42,10 @@ def build_all(
         None, "--rate-limit", min=0.0,
         help="Seconds between requests. Overrides site config (default: 1.0).",
     ),
-    timeout: float = typer.Option(30.0, min=1.0, help="HTTP timeout in seconds."),
+    timeout: float | None = typer.Option(
+        None, "--timeout", min=1.0,
+        help="HTTP timeout in seconds. Overrides site config (default: 30.0).",
+    ),
     outdir: Path = typer.Option(_DEFAULT_OUTDIR, help="EPUB output directory."),
     cache_dir: Path = typer.Option(_DEFAULT_CACHE_DIR, help="HTML cache directory."),
     cache: bool = typer.Option(False, "--cache", help="Enable HTTP response caching."),
@@ -62,7 +66,10 @@ def build_volume(
         None, "--rate-limit", min=0.0,
         help="Seconds between requests. Overrides site config (default: 1.0).",
     ),
-    timeout: float = typer.Option(30.0, min=1.0, help="HTTP timeout in seconds."),
+    timeout: float | None = typer.Option(
+        None, "--timeout", min=1.0,
+        help="HTTP timeout in seconds. Overrides site config (default: 30.0).",
+    ),
     outdir: Path = typer.Option(_DEFAULT_OUTDIR, help="EPUB output directory."),
     cache_dir: Path = typer.Option(_DEFAULT_CACHE_DIR, help="HTML cache directory."),
     cache: bool = typer.Option(False, "--cache", help="Enable HTTP response caching."),
@@ -85,7 +92,10 @@ def build_single_page(
         None, "--rate-limit", min=0.0,
         help="Seconds between requests. Overrides site config (default: 1.0).",
     ),
-    timeout: float = typer.Option(30.0, min=1.0, help="HTTP timeout in seconds."),
+    timeout: float | None = typer.Option(
+        None, "--timeout", min=1.0,
+        help="HTTP timeout in seconds. Overrides site config (default: 30.0).",
+    ),
     outdir: Path = typer.Option(_DEFAULT_OUTDIR, help="EPUB output directory."),
     cache_dir: Path = typer.Option(_DEFAULT_CACHE_DIR, help="HTML cache directory."),
     cache: bool = typer.Option(False, "--cache", help="Enable HTTP response caching."),
